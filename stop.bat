@@ -1,5 +1,5 @@
 @echo off
-set CONTAINER=ra-lmm-clinical-blood-check
+set CONTAINER=ra-lmm-advisor
 
 echo Stopping %CONTAINER%...
 docker stop "%CONTAINER%"

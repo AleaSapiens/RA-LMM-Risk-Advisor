@@ -15,12 +15,12 @@ Logistic regression generates the predicted probability, and the application ass
 
 ## Quick Start
 
-Install and start Docker Desktop. On Windows, double-click `run.bat` to pull and launch the published Clinical + Blood image. Use `stop.bat` to stop it.
+Install and start Docker Desktop. On Windows, double-click `run.bat` to pull and launch the published RA-LMM Risk Advisor image. Use `stop.bat` to stop it.
 
-To launch the published image from the command line:
+To launch the published image from the command line, use the image tagged `v1.0.0` on [Docker Hub](https://hub.docker.com/r/blythe0827/ra-lmm-risk-advisor/tags).
 
 ```powershell
-docker run --pull=always --rm --name ra-lmm-clinical-blood-check -p 127.0.0.1:3840:7860 blythe0827/ra-lmm-risk-advisor-variants:clinical-blood-v1.0.0
+docker run --pull=always --rm --name ra-lmm-advisor -p 127.0.0.1:3840:7860 blythe0827/ra-lmm-risk-advisor:v1.0.0
 ```
 
 Open [http://127.0.0.1:3840](http://127.0.0.1:3840). The application uses port 7860 inside the container. Stop any existing container that uses local port 3840 before launching another one.
@@ -28,20 +28,20 @@ Open [http://127.0.0.1:3840](http://127.0.0.1:3840). The application uses port 7
 To build and run the source in this directory:
 
 ```powershell
-docker build -t ra-lmm-risk-advisor-clinical-blood .
-docker run --rm -d -p 127.0.0.1:3840:7860 --name ra-lmm-clinical-blood-check ra-lmm-risk-advisor-clinical-blood
+docker build -t ra-lmm-risk-advisor-local .
+docker run --rm -d -p 127.0.0.1:3840:7860 --name ra-lmm-advisor ra-lmm-risk-advisor-local
 ```
 
 View logs:
 
 ```powershell
-docker logs -f ra-lmm-clinical-blood-check
+docker logs -f ra-lmm-advisor
 ```
 
 Stop the application:
 
 ```powershell
-docker stop ra-lmm-clinical-blood-check
+docker stop ra-lmm-advisor
 ```
 
 The `--rm` option removes the container when it stops; it does not delete the image. Download any results you need before stopping the application.
@@ -103,7 +103,7 @@ The application first reads `DEEPSEEK_API_KEY` from its runtime environment. If 
 For environment-based configuration, set `DEEPSEEK_API_KEY` in your PowerShell session, then pass it when creating the container:
 
 ```powershell
-docker run --pull=always --rm -d -p 127.0.0.1:3840:7860 --name ra-lmm-clinical-blood-check -e DEEPSEEK_API_KEY blythe0827/ra-lmm-risk-advisor-variants:clinical-blood-v1.0.0
+docker run --pull=always --rm -d -p 127.0.0.1:3840:7860 --name ra-lmm-advisor -e DEEPSEEK_API_KEY blythe0827/ra-lmm-risk-advisor:v1.0.0
 ```
 
 Environment-based credentials are managed by your host/container configuration. Do not commit keys to source control. A valid API account with available credit is required for LLM responses. HTTP 402 indicates a payment or credit issue; logistic regression scoring is independent of the API, and failed LLM calls return fallback text. Fallback answers may be cached within the session; start a new session after correcting API configuration.
@@ -121,19 +121,19 @@ The Dockerfile specifies `rocker/shiny-verse:4.4.3` and mlr3 1.3.0. Other depend
 To inspect package versions in a running container:
 
 ```powershell
-docker exec ra-lmm-clinical-blood-check Rscript -e "sessionInfo()"
+docker exec ra-lmm-advisor Rscript -e "sessionInfo()"
 ```
 
 To record the local image ID:
 
 ```powershell
-docker image inspect blythe0827/ra-lmm-risk-advisor-variants:clinical-blood-v1.0.0 --format '{{.Id}}'
+docker image inspect blythe0827/ra-lmm-risk-advisor:v1.0.0 --format '{{.Id}}'
 ```
 
 ## Repository Structure
 
 ```text
-RA-LMM-Risk-Advisor-Clinical+Blood/
+RA-LMM-Risk-Advisor/
 |-- .dockerignore
 |-- .gitattributes
 |-- .gitignore

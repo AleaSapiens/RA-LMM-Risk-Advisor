@@ -1,6 +1,6 @@
 @echo off
-set IMAGE=blythe0827/ra-lmm-risk-advisor-variants:clinical-blood-v1.0.0
-set CONTAINER=ra-lmm-clinical-blood-check
+set IMAGE=blythe0827/ra-lmm-risk-advisor:v1.0.0
+set CONTAINER=ra-lmm-advisor
 set URL=http://127.0.0.1:3840
 
 echo Pulling %IMAGE%...
